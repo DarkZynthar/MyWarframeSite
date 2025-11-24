@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyWarframe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="search-message" id="searchMessage"></div>
+
+  <header>
+    <h1>MyWarframe</h1>
+    <div class="search-container">
+      <input 
+        type="text" 
+        class="search-input" 
+        id="searchInput" 
+        placeholder="Search (e.g., Saryn)"
+      />
+      <button class="search-btn" id="searchBtn">🔍</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="menu-container">
+      <a class="menu-item" href="warframes.html">
+        <img src="image/Warframes.png" alt="Warframes">
+        <p>Warframes</p>
+      </a>
+
+      <a class="menu-item" href="companions.html">
+        <img src="image/companion.jpg" alt="Companions">
+        <p>Companions</p>
+      </a>
+
+      <a class="menu-item" href="weapons.html">
+        <img src="image/Weapon.png" alt="Weapons">
+        <p>Weapons</p>
+      </a>
+    </div>
+  </main>
+  <script>
+    // Pagini disponibile pentru căutare
+    const availablePages = {
+      'saryn': 'saryn.html',
+      'rhino': 'rhino.html',
+      'volt': 'volt.html',
+      'warframes': 'warframes.html',
+      'companions': 'companions.html',
+      'weapons': 'weapons.html'
+    };
+
+    function performSearch() {
+      const searchInput = document.getElementById('searchInput');
+      const searchTerm = searchInput.value.trim().toLowerCase();
+      const messageDiv = document.getElementById('searchMessage');
+
+      if (!searchTerm) {
+        showMessage('Te rog introdu un termen de căutare!');
+        return;
+      }
+
+      // Caută pagina exactă
+      if (availablePages[searchTerm]) {
+        window.location.href = availablePages[searchTerm];
+        return;
+      }
+
+      // Caută potriviri parțiale
+      const partialMatch = Object.keys(availablePages).find(key => 
+        key.includes(searchTerm) || searchTerm.includes(key)
+      );
+
+      if (partialMatch) {
+        window.location.href = availablePages[partialMatch];
+        return;
+      }
+
+      // Nicio potrivire găsită
+      showMessage(`Nu s-a găsit pagina pentru "${searchInput.value}"`);
+    }
+
+    function showMessage(text) {
+      const messageDiv = document.getElementById('searchMessage');
+      messageDiv.textContent = text;
+      messageDiv.style.display = 'block';
+      
+      setTimeout(() => {
+        messageDiv.style.display = 'none';
+      }, 3000);
+    }
+
+    // Event listeners
+    document.getElementById('searchBtn').addEventListener('click', performSearch);
+    
+    document.getElementById('searchInput').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        performSearch();
+      }
+    });
+  </script>
+</body>
+</html>
